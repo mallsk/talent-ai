@@ -19,7 +19,7 @@ import { Toaster } from "@/components/ui/toaster";
 const navItems = [
   {
     title: "Intelligence Briefing",
-    url: "/",
+    url: "/dashboard",
     icon: LayoutDashboard,
   },
   {
@@ -77,7 +77,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                     <SidebarMenuItem key={item.title}>
                       <SidebarMenuButton
                         asChild
-                        isActive={location === item.url || (item.url !== "/" && location.startsWith(item.url))}
+                        isActive={location === item.url || (item.url !== "/dashboard" && location.startsWith(item.url))}
                         className="font-mono text-sm tracking-wide"
                       >
                         <Link href={item.url} className="flex items-center gap-3">

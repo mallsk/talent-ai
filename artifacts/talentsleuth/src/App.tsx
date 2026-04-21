@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AppLayout } from "@/components/layout";
 import NotFound from "@/pages/not-found";
 
+import Landing from "@/pages/landing";
 import Dashboard from "@/pages/dashboard";
 import JobsList from "@/pages/jobs/index";
 import JobNew from "@/pages/jobs/new";
@@ -15,11 +16,11 @@ import CandidateDetail from "@/pages/candidates/detail";
 
 const queryClient = new QueryClient();
 
-function Router() {
+function AppRoutes() {
   return (
     <AppLayout>
       <Switch>
-        <Route path="/" component={Dashboard} />
+        <Route path="/dashboard" component={Dashboard} />
         <Route path="/jobs" component={JobsList} />
         <Route path="/jobs/new" component={JobNew} />
         <Route path="/jobs/:id" component={JobDetail} />
@@ -33,6 +34,15 @@ function Router() {
   );
 }
 
+function Router() {
+  return (
+    <Switch>
+      <Route path="/" component={Landing} />
+      <Route component={AppRoutes} />
+    </Switch>
+  );
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
@@ -41,6 +51,7 @@ function App() {
           <Router />
         </WouterRouter>
       </TooltipProvider>
+      <Toaster />
     </QueryClientProvider>
   );
 }
