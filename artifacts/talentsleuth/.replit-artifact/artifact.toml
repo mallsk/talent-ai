@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "TalentSleuth AI"
+version = "1.0.0"
+id = "artifacts/talentsleuth"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25020
+
+[services.development]
+run = "pnpm --filter @workspace/talentsleuth run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/talentsleuth", "run", "build" ]
+publicDir = "artifacts/talentsleuth/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25020"
+BASE_PATH = "/"
