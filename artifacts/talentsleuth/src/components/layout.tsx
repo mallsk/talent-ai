@@ -13,41 +13,24 @@ import {
   SidebarGroupContent,
   SidebarGroupLabel,
 } from "@/components/ui/sidebar";
-import { LayoutDashboard, Briefcase, Users, FileText, PlusCircle, Activity } from "lucide-react";
+import { LayoutDashboard, Briefcase, Users, FileText, PlusCircle, Activity, Globe } from "lucide-react";
 import { Toaster } from "@/components/ui/toaster";
 
-const navItems = [
-  {
-    title: "Intelligence Briefing",
-    url: "/dashboard",
-    icon: LayoutDashboard,
-  },
-  {
-    title: "Job Requisitions",
-    url: "/jobs",
-    icon: Briefcase,
-  },
-  {
-    title: "New Requisition",
-    url: "/jobs/new",
-    icon: PlusCircle,
-  },
-  {
-    title: "Candidate Dossiers",
-    url: "/candidates",
-    icon: Users,
-  },
-  {
-    title: "Submit Candidate",
-    url: "/candidates/new",
-    icon: FileText,
-  },
+const recruiterNav = [
+  { title: "Intelligence Briefing", url: "/dashboard", icon: LayoutDashboard },
+  { title: "Job Requisitions", url: "/jobs", icon: Briefcase },
+  { title: "New Requisition", url: "/jobs/new", icon: PlusCircle },
+  { title: "Candidate Dossiers", url: "/candidates", icon: Users },
+  { title: "Submit Candidate", url: "/candidates/new", icon: FileText },
+];
+
+const portalNav = [
+  { title: "Public Job Portal", url: "/portal", icon: Globe },
 ];
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
 
-  // Force dark mode
   useEffect(() => {
     document.documentElement.classList.add("dark");
   }, []);
@@ -57,14 +40,14 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       <div className="flex min-h-screen w-full bg-background text-foreground font-sans">
         <Sidebar variant="inset">
           <SidebarHeader className="p-4 border-b border-border/50">
-            <div className="flex items-center gap-2">
+            <Link href="/" className="flex items-center gap-2">
               <div className="w-8 h-8 rounded bg-primary flex items-center justify-center text-primary-foreground font-mono font-bold">
                 <Activity size={18} />
               </div>
               <span className="font-mono font-bold text-sm tracking-widest text-primary uppercase">
                 TalentSleuth<span className="text-muted-foreground">.AI</span>
               </span>
-            </div>
+            </Link>
           </SidebarHeader>
           <SidebarContent>
             <SidebarGroup>
@@ -73,11 +56,35 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               </SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
-                  {navItems.map((item) => (
+                  {recruiterNav.map((item) => (
                     <SidebarMenuItem key={item.title}>
                       <SidebarMenuButton
                         asChild
                         isActive={location === item.url || (item.url !== "/dashboard" && location.startsWith(item.url))}
+                        className="font-mono text-sm tracking-wide"
+                      >
+                        <Link href={item.url} className="flex items-center gap-3">
+                          <item.icon size={16} />
+                          <span>{item.title}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+
+            <SidebarGroup>
+              <SidebarGroupLabel className="font-mono text-xs text-muted-foreground uppercase tracking-widest">
+                Job Portal
+              </SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {portalNav.map((item) => (
+                    <SidebarMenuItem key={item.title}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={location.startsWith(item.url)}
                         className="font-mono text-sm tracking-wide"
                       >
                         <Link href={item.url} className="flex items-center gap-3">

@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import {
   BrainCircuit,
   ShieldCheck,
@@ -13,6 +13,8 @@ import {
   Target,
   Zap,
   CheckCircle2,
+  Search,
+  Send,
 } from "lucide-react";
 
 const features = [
@@ -26,7 +28,7 @@ const features = [
     icon: ShieldCheck,
     title: "Profile Verification",
     description:
-      "Automatically verifies GitHub activity, LinkedIn presence, and portfolio links — surfacing the candidates who show, not just tell.",
+      "Automatically verifies GitHub activity, LinkedIn presence, and portfolio links — surfacing candidates who show, not just tell.",
   },
   {
     icon: Target,
@@ -74,7 +76,7 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-background text-foreground font-mono overflow-x-hidden">
       {/* Nav */}
-      <nav className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-white/5 bg-background/80 backdrop-blur flex items-center px-6 md:px-12">
+      <nav className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-white/5 bg-background/80 backdrop-blur flex items-center px-6 md:px-12 gap-4">
         <div className="flex items-center gap-2 mr-auto">
           <div className="w-7 h-7 rounded bg-primary flex items-center justify-center">
             <BrainCircuit size={14} className="text-primary-foreground" />
@@ -83,21 +85,20 @@ export default function Landing() {
             TalentSleuth<span className="text-muted-foreground">.AI</span>
           </span>
         </div>
-        <div className="flex items-center gap-3">
-          <Button asChild variant="ghost" size="sm" className="font-mono text-muted-foreground hover:text-foreground">
-            <Link href="/dashboard">Sign In</Link>
-          </Button>
-          <Button asChild size="sm" className="font-mono gap-1.5">
-            <Link href="/dashboard">Get Started <ChevronRight size={14} /></Link>
-          </Button>
-        </div>
+        <Button asChild variant="ghost" size="sm" className="font-mono text-muted-foreground hover:text-foreground hidden sm:inline-flex">
+          <Link href="/portal">Browse Jobs</Link>
+        </Button>
+        <Button asChild variant="ghost" size="sm" className="font-mono text-muted-foreground hover:text-foreground">
+          <Link href="/dashboard">Recruiter Login</Link>
+        </Button>
+        <Button asChild size="sm" className="font-mono gap-1.5">
+          <Link href="/portal">Find Jobs <ChevronRight size={14} /></Link>
+        </Button>
       </nav>
 
       {/* Hero */}
       <section className="pt-36 pb-24 px-6 md:px-12 max-w-6xl mx-auto relative">
-        {/* Background glow */}
         <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
-
         <div className="relative text-center max-w-4xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/20 bg-primary/10 text-primary text-xs font-mono mb-8">
             <span className="relative flex h-1.5 w-1.5">
@@ -115,19 +116,19 @@ export default function Landing() {
           </h1>
 
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
-            TalentSleuth automatically analyzes resumes, verifies professional profiles, and ranks candidates
-            with a holistic AI score — so recruiters spend time on conversations, not spreadsheets.
+            TalentSleuth connects job seekers with great companies — and gives recruiters AI-powered
+            scoring so both sides get a fair, transparent match.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Button asChild size="lg" className="font-mono gap-2 px-8 text-base">
-              <Link href="/dashboard">
-                Open Intelligence Dashboard <ChevronRight size={16} />
+              <Link href="/portal">
+                <Search size={16} /> Browse Open Jobs
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="font-mono gap-2 px-8 text-base border-border/60 text-muted-foreground hover:text-foreground">
-              <Link href="/jobs">
-                Browse Job Requisitions
+              <Link href="/dashboard">
+                Recruiter Dashboard <ChevronRight size={16} />
               </Link>
             </Button>
           </div>
@@ -143,11 +144,82 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* Dual audience split */}
+      <section className="py-16 px-6 md:px-12 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {/* Job seekers */}
+          <div className="relative rounded-2xl border border-primary/20 bg-primary/5 p-8 overflow-hidden group hover:border-primary/40 transition-all duration-300">
+            <div className="absolute top-0 right-0 w-48 h-48 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+            <div className="relative">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-primary/20 bg-primary/10 text-primary text-xs font-mono mb-5">
+                <Users size={10} /> For Job Seekers
+              </div>
+              <h2 className="text-2xl font-bold mb-3">Find your next role.<br />Get AI-matched instantly.</h2>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+                Browse open positions, submit your resume, and receive an instant AI match score with
+                a breakdown of your strengths and areas to highlight — before the recruiter even looks.
+              </p>
+              <ul className="space-y-2 mb-7">
+                {[
+                  "Browse real open jobs from companies",
+                  "Submit resume + GitHub / LinkedIn",
+                  "Get instant AI match score & feedback",
+                  "Know where you stand before the interview",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
+                    <CheckCircle2 size={13} className="text-primary mt-0.5 shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Button asChild className="font-mono gap-2">
+                <Link href="/portal">
+                  <Search size={14} /> Browse Open Jobs <ChevronRight size={14} />
+                </Link>
+              </Button>
+            </div>
+          </div>
+
+          {/* Recruiters */}
+          <div className="relative rounded-2xl border border-border/50 bg-card/40 p-8 overflow-hidden group hover:border-border transition-all duration-300">
+            <div className="absolute top-0 right-0 w-48 h-48 bg-card/50 rounded-full blur-3xl pointer-events-none" />
+            <div className="relative">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-border/60 bg-muted/20 text-muted-foreground text-xs font-mono mb-5">
+                <Briefcase size={10} /> For Recruiters
+              </div>
+              <h2 className="text-2xl font-bold mb-3">Post jobs, rank candidates,<br />hire with confidence.</h2>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+                Create job requisitions, receive applications from job seekers, and let AI do the heavy lifting —
+                ranking every candidate on skills, experience, education, and verified profile signals.
+              </p>
+              <ul className="space-y-2 mb-7">
+                {[
+                  "Create jobs and define requirements",
+                  "Receive applications through the portal",
+                  "AI ranks every candidate automatically",
+                  "Verify GitHub, LinkedIn, and portfolios",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
+                    <CheckCircle2 size={13} className="text-muted-foreground mt-0.5 shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Button asChild variant="outline" className="font-mono gap-2">
+                <Link href="/dashboard">
+                  Open Recruiter Dashboard <ChevronRight size={14} />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Feature Bento */}
       <section className="py-20 px-6 md:px-12 max-w-6xl mx-auto">
         <div className="text-center mb-14">
           <p className="text-xs text-muted-foreground uppercase tracking-widest mb-3">Platform Capabilities</p>
-          <h2 className="text-3xl md:text-4xl font-bold">Everything the modern recruiter needs</h2>
+          <h2 className="text-3xl md:text-4xl font-bold">AI that works for everyone</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -169,19 +241,18 @@ export default function Landing() {
       {/* Live Preview Panel */}
       <section className="py-20 px-6 md:px-12 max-w-6xl mx-auto">
         <div className="rounded-2xl border border-border/50 bg-card/30 backdrop-blur overflow-hidden">
-          {/* Window chrome */}
           <div className="flex items-center gap-2 px-5 py-3.5 border-b border-border/40 bg-card/50">
             <div className="w-3 h-3 rounded-full bg-red-500/60" />
             <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
             <div className="w-3 h-3 rounded-full bg-emerald-500/60" />
-            <span className="ml-3 text-xs text-muted-foreground font-mono">talentsleuth.ai — Candidate Rankings</span>
+            <span className="ml-3 text-xs text-muted-foreground font-mono">talentsleuth.ai — Recruiter Intelligence Dashboard</span>
           </div>
 
           <div className="p-6 md:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div>
               <p className="text-xs uppercase text-muted-foreground tracking-widest mb-1">Senior Frontend Engineer</p>
               <h3 className="text-xl font-bold mb-2">Acme Corp</h3>
-              <p className="text-sm text-muted-foreground mb-6">4 candidates analyzed and ranked by AI</p>
+              <p className="text-sm text-muted-foreground mb-6">4 candidates ranked by AI</p>
 
               <div className="space-y-4">
                 {scores.map((c, i) => (
@@ -235,28 +306,69 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* How it works */}
+      {/* How it works — two flows */}
       <section className="py-20 px-6 md:px-12 max-w-6xl mx-auto">
         <div className="text-center mb-14">
           <p className="text-xs text-muted-foreground uppercase tracking-widest mb-3">Workflow</p>
-          <h2 className="text-3xl md:text-4xl font-bold">From resume to ranked list in seconds</h2>
+          <h2 className="text-3xl md:text-4xl font-bold">Simple for everyone</h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            { step: "01", icon: Briefcase, title: "Post a Job", desc: "Define your role with a description, requirements, and desired skills. TalentSleuth uses this to calibrate candidate scoring." },
-            { step: "02", icon: Users, title: "Submit Candidates", desc: "Paste resume text and add professional profile URLs. The AI engine extracts skills and experience automatically." },
-            { step: "03", icon: Zap, title: "Get Ranked Results", desc: "Within seconds, each candidate receives a holistic AI score with strengths, gaps, and verified profile signals." },
-          ].map((item) => (
-            <div key={item.step} className="relative p-7 rounded-xl border border-border/40 bg-card/30">
-              <div className="text-5xl font-bold text-primary/10 absolute top-5 right-6 select-none">{item.step}</div>
-              <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center mb-5">
-                <item.icon size={18} className="text-primary" />
-              </div>
-              <h3 className="font-bold text-base mb-2">{item.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Job Seeker flow */}
+          <div>
+            <p className="text-xs font-mono uppercase tracking-widest text-primary mb-5 flex items-center gap-2">
+              <Users size={12} /> Job Seeker Flow
+            </p>
+            <div className="space-y-4">
+              {[
+                { step: "01", icon: Search, title: "Browse Open Jobs", desc: "See all positions posted by companies through the public job portal." },
+                { step: "02", icon: Send, title: "Submit Your Application", desc: "Fill in your details, paste your resume, and add your GitHub / LinkedIn." },
+                { step: "03", icon: BrainCircuit, title: "Get Your AI Score", desc: "Instantly receive your match score, strengths, and areas to highlight." },
+              ].map((item) => (
+                <div key={item.step} className="relative p-5 rounded-xl border border-border/40 bg-card/30 flex gap-4">
+                  <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+                    <item.icon size={15} className="text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-sm mb-1">{item.title}</h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+                  </div>
+                  <div className="text-3xl font-bold text-primary/10 absolute top-3 right-4 select-none">{item.step}</div>
+                </div>
+              ))}
             </div>
-          ))}
+            <Button asChild className="font-mono gap-2 mt-5">
+              <Link href="/portal"><Search size={14} /> Browse Jobs</Link>
+            </Button>
+          </div>
+
+          {/* Recruiter flow */}
+          <div>
+            <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-5 flex items-center gap-2">
+              <Briefcase size={12} /> Recruiter Flow
+            </p>
+            <div className="space-y-4">
+              {[
+                { step: "01", icon: Briefcase, title: "Post a Job", desc: "Define role requirements, skills, salary, and experience level on the dashboard." },
+                { step: "02", icon: Users, title: "Applications Come In", desc: "Job seekers apply through the public portal. Each application is automatically queued for analysis." },
+                { step: "03", icon: Zap, title: "Review Ranked Results", desc: "AI ranks all candidates by match score. Shortlist the best, reject the rest in one click." },
+              ].map((item) => (
+                <div key={item.step} className="relative p-5 rounded-xl border border-border/40 bg-card/30 flex gap-4">
+                  <div className="w-8 h-8 rounded-lg bg-muted/40 border border-border/40 flex items-center justify-center shrink-0">
+                    <item.icon size={15} className="text-muted-foreground" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-sm mb-1">{item.title}</h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+                  </div>
+                  <div className="text-3xl font-bold text-white/5 absolute top-3 right-4 select-none">{item.step}</div>
+                </div>
+              ))}
+            </div>
+            <Button asChild variant="outline" className="font-mono gap-2 mt-5">
+              <Link href="/dashboard">Recruiter Dashboard <ChevronRight size={14} /></Link>
+            </Button>
+          </div>
         </div>
       </section>
 
@@ -265,16 +377,20 @@ export default function Landing() {
         <div className="relative rounded-2xl border border-primary/20 bg-primary/5 p-12 md:p-16 text-center overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(var(--primary)/0.08),transparent_70%)]" />
           <div className="relative">
-            <p className="text-xs uppercase tracking-widest text-primary mb-3">Ready to upgrade your hiring?</p>
-            <h2 className="text-3xl md:text-5xl font-bold mb-5">Start finding the right candidates faster</h2>
+            <p className="text-xs uppercase tracking-widest text-primary mb-3">Ready?</p>
+            <h2 className="text-3xl md:text-5xl font-bold mb-5">The smarter way to hire and apply</h2>
             <p className="text-muted-foreground max-w-xl mx-auto mb-8">
-              No setup required. Open the dashboard, create a job, submit a candidate, and watch the AI work.
+              Whether you are looking for a job or looking to fill one, TalentSleuth gives you AI-powered
+              insight from the very first interaction.
             </p>
-            <Button asChild size="lg" className="font-mono gap-2 px-10 text-base">
-              <Link href="/dashboard">
-                Open Dashboard <ChevronRight size={16} />
-              </Link>
-            </Button>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Button asChild size="lg" className="font-mono gap-2 px-8">
+                <Link href="/portal"><Search size={16} /> Browse Jobs</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="font-mono gap-2 px-8 border-border/60">
+                <Link href="/dashboard">Recruiter Access <ChevronRight size={16} /></Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
@@ -289,6 +405,10 @@ export default function Landing() {
             <span className="font-bold text-xs tracking-widest text-primary uppercase">
               TalentSleuth<span className="text-muted-foreground">.AI</span>
             </span>
+          </div>
+          <div className="flex items-center gap-6 text-xs text-muted-foreground">
+            <Link href="/portal" className="hover:text-foreground transition-colors">Job Portal</Link>
+            <Link href="/dashboard" className="hover:text-foreground transition-colors">Recruiter Login</Link>
           </div>
           <p className="text-xs text-muted-foreground">AI-Powered Recruitment Intelligence Platform</p>
         </div>

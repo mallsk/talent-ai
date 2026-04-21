@@ -13,6 +13,8 @@ import JobDetail from "@/pages/jobs/detail";
 import CandidatesList from "@/pages/candidates/index";
 import CandidateNew from "@/pages/candidates/new";
 import CandidateDetail from "@/pages/candidates/detail";
+import JobPortal from "@/pages/portal/index";
+import ApplyJob from "@/pages/portal/apply";
 
 const queryClient = new QueryClient();
 
@@ -38,6 +40,8 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Landing} />
+      <Route path="/portal" component={JobPortal} />
+      <Route path="/portal/:jobId" component={ApplyJob} />
       <Route component={AppRoutes} />
     </Switch>
   );
