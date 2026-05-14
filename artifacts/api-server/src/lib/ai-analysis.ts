@@ -1,5 +1,11 @@
-import { openai } from "@workspace/integrations-openai-ai-server";
+import { GoogleGenAI } from "@google/genai";
 import { logger } from "./logger";
+
+if (!process.env.GEMINI_API_KEY) {
+  throw new Error("GEMINI_API_KEY must be set.");
+}
+
+const genai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 interface JobData {
   title: string;
@@ -65,16 +71,17 @@ Profile links available: LinkedIn=${candidate.linkedinUrl ? "yes" : "no"}, GitHu
 
 Use semantic understanding - if the job requires "React" and the candidate knows "Next.js", that's a strong match. Be precise and data-driven.`;
 
-  const response = await openai.chat.completions.create({
-    model: "gpt-5.2",
-    max_completion_tokens: 2048,
-    messages: [{ role: "user", content: prompt }],
+  const response = await genai.models.generateContent({
+    model: "gemini-2.5-flash",
+    contents: [{ role: "user", parts: [{ text: prompt }] }],
+    config: { maxOutputTokens: 8192 },
   });
 
-  const content = response.choices[0]?.message?.content ?? "{}";
+  const content = response.text ?? "{}";
+  const cleaned = content.replace(/```json\n?/g, "").replace(/```\n?/g, "").trim();
 
   try {
-    const result = JSON.parse(content) as AnalysisResult;
+    const result = JSON.parse(cleaned) as AnalysisResult;
     return {
       overallScore: Math.min(100, Math.max(0, result.overallScore ?? 0)),
       skillsScore: Math.min(100, Math.max(0, result.skillsScore ?? 0)),
@@ -112,7 +119,7 @@ LinkedIn URL: ${candidate.linkedinUrl ?? "not provided"}
 Portfolio URL: ${candidate.portfolioUrl ?? "not provided"}
 
 Based on the URL patterns and resume information, simulate a professional profile verification.
-Respond with ONLY a valid JSON object:
+Respond with ONLY a valid JSON object (no markdown, no code blocks):
 {
   "githubVerified": <boolean, true if GitHub URL looks valid and matches skills in resume>,
   "githubRepoCount": <integer or null, estimated repos based on experience level>,
@@ -120,16 +127,17 @@ Respond with ONLY a valid JSON object:
   "profileVerificationScore": <integer 0-100, overall professional online presence score>
 }`;
 
-  const response = await openai.chat.completions.create({
-    model: "gpt-5.2",
-    max_completion_tokens: 512,
-    messages: [{ role: "user", content: prompt }],
+  const response = await genai.models.generateContent({
+    model: "gemini-2.5-flash",
+    contents: [{ role: "user", parts: [{ text: prompt }] }],
+    config: { maxOutputTokens: 8192 },
   });
 
-  const content = response.choices[0]?.message?.content ?? "{}";
+  const content = response.text ?? "{}";
+  const cleaned = content.replace(/```json\n?/g, "").replace(/```\n?/g, "").trim();
 
   try {
-    const result = JSON.parse(content) as VerificationResult;
+    const result = JSON.parse(cleaned) as VerificationResult;
     return {
       githubVerified: result.githubVerified ?? false,
       githubRepoCount: result.githubRepoCount ?? null,
